@@ -1,0 +1,628 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: #f7f9fb;
+    color: #333;
+}
+
+header {
+    background-color: #004080;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.logo {
+    height: 40px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #fff;
+    margin: 0;
+    position: relative;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.18), 0 1px 0 #003366;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+h1::after {
+    content: '';
+    display: block;
+    height: 5px;
+    width: 60%;
+    margin: 0.5rem 0 0 0;
+    background: linear-gradient(90deg, #ffe082 0%, #3399ff 100%);
+    border-radius: 3px;
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    z-index: 1;
+}
+.tracker-icon {
+    font-size: 2.2rem;
+    margin-right: 0.3rem;
+    filter: drop-shadow(0 1px 2px #00336633);
+    transition: transform 0.2s;
+}
+h1:hover .tracker-icon {
+    transform: rotate(-10deg) scale(1.1);
+}
+@media (max-width: 700px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+    h1::after {
+        height: 3px;
+        width: 40%;
+        bottom: -6px;
+    }
+    .tracker-icon {
+        font-size: 1.3rem;
+    }
+}
+
+main {
+    padding: 2rem;
+}
+
+.controls {
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.controls label {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #004080;
+}
+
+.controls select {
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.controls select:hover {
+    border-color: #0073e6;
+    box-shadow: 0 0 5px rgba(0, 115, 230, 0.5);
+}
+
+button {
+    padding: 0.5rem 1rem;
+    background-color: #0073e6;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background-color: #005bb5;
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(1);
+}
+
+.subject {
+    background: white;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-left: 5px solid #0073e6;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.subject h2 {
+    color: #004080;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.unit {
+    margin-top: 1rem;
+}
+
+.unit h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #0073e6;
+}
+
+.unit ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.unit li {
+    margin: 0.3rem 0;
+    padding: 0.3rem 0.5rem;
+    background: #f1f5f9;
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+.unit li:hover {
+    background: #e2e8f0;
+}
+
+.unit input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+/* Updated Progress Bar Styles */
+.progress-container {
+    margin-bottom: 1rem;
+    margin-top: 0.5rem;
+    position: relative;
+}
+
+.progress-bar {
+    height: 8px;
+    background-color: #d0e7ff;
+    border-radius: 4px;
+    width: 100%;
+    position: relative;
+    margin-top: 0.25rem;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: #3399ff;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    position: absolute;
+    right: 0;
+    top: -20px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Total Semester Progress Bar at Top */
+#totalProgressContainer {
+    background: #f0f8ff;
+    padding: 0.75rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #cce0ff;
+}
+
+#totalProgressContainer span {
+    font-weight: bold;
+    color: #004080;
+    margin-right: 1rem;
+}
+
+#totalProgressBar {
+    flex: 1;
+    margin-left: 1rem;
+    height: 8px;
+    background-color: #d0e7ff;
+    border-radius: 4px;
+    position: relative;
+}
+
+#totalProgressFill {
+    height: 100%;
+    width: 0%;
+    background-color: #3399ff;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+body.dark-mode header {
+    background-color: #1f1f1f;
+    color: #e0e0e0;
+}
+
+body.dark-mode .subject {
+    background-color: #1e1e1e;
+    border-left-color: #90caf9;
+}
+
+body.dark-mode .unit li {
+    background-color: #2c2c2c;
+}
+
+body.dark-mode .unit li:hover {
+    background-color: #3a3a3a;
+}
+
+body.dark-mode button {
+    background-color: #333;
+    color: #fff;
+}
+
+body.dark-mode .progress-bar {
+    background-color: #333;
+}
+
+body.dark-mode .progress-fill {
+    background-color: #90caf9;
+}
+
+body.dark-mode #totalProgressBar {
+    background-color: #333;
+}
+
+body.dark-mode #totalProgressFill {
+    background-color: #90caf9;
+}
+
+/* Footer Styles */
+#siteFooter {
+    margin-top: 2rem;
+    padding: 2rem 0 1rem 0;
+    background: none;
+    text-align: center;
+}
+.footer-heading {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+#siteFooter hr {
+    border: none;
+    border-top: 1px solid #222c37;
+    margin: 0.5rem auto 1.5rem auto;
+    width: 90%;
+}
+.footer-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #181e24;
+    color: #fff;
+    border-radius: 8px;
+    padding: 1.5rem 2rem;
+    font-size: 1.3rem;
+    font-family: 'Fira Mono', 'Consolas', monospace;
+    margin: 0 auto;
+    max-width: 600px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.copy-btn svg {
+    vertical-align: middle;
+    color: #b0b8c1;
+    transition: color 0.2s;
+}
+.copy-btn:hover svg {
+    color: #fff;
+}
+
+body.dark-mode #siteFooter {
+    background: none;
+    color: #fff;
+}
+body.dark-mode .footer-box {
+    background: #181e24;
+    color: #fff;
+}
+
+html, body {
+    height: 100%;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+main {
+    flex: 1 0 auto;
+}
+#siteFooter {
+    flex-shrink: 0;
+}
+
+.add-notes-btn {
+    background: #f1f5f9;
+    color: #0073e6;
+    border: 1px solid #b3d4fc;
+    border-radius: 5px;
+    padding: 0.3rem 0.8rem;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.add-notes-btn:hover {
+    background: #e3f0ff;
+    color: #004080;
+}
+.notes-container {
+    margin-bottom: 1rem;
+}
+.notes-box {
+    background: #f7f9fb;
+    border: 1px solid #b3d4fc;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    max-width: 500px;
+}
+.notes-box textarea {
+    width: 100%;
+    border-radius: 5px;
+    border: 1px solid #b3d4fc;
+    padding: 0.5rem;
+    font-size: 1rem;
+    resize: vertical;
+    min-height: 60px;
+    background: #fff;
+    color: #222;
+}
+.notes-box button {
+    background: #0073e6;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 0.3rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    transition: background 0.2s;
+}
+.notes-box button:hover {
+    background: #005bb5;
+}
+body.dark-mode .add-notes-btn {
+    background: #222c37;
+    color: #90caf9;
+    border: 1px solid #333b4d;
+}
+body.dark-mode .add-notes-btn:hover {
+    background: #181e24;
+    color: #fff;
+}
+body.dark-mode .notes-box {
+    background: #181e24;
+    border: 1px solid #333b4d;
+}
+body.dark-mode .notes-box textarea {
+    background: #222c37;
+    color: #fff;
+    border: 1px solid #333b4d;
+}
+body.dark-mode .notes-box button {
+    background: #333b4d;
+    color: #fff;
+}
+body.dark-mode .notes-box button:hover {
+    background: #0073e6;
+}
+
+.star-btn {
+    background: none;
+    border: none;
+    padding: 0 6px 0 0;
+    cursor: pointer;
+    vertical-align: middle;
+    outline: none;
+    margin-right: 4px;
+    transition: transform 0.1s;
+}
+.star-btn:active {
+    transform: scale(1.1);
+}
+.star {
+    pointer-events: none;
+    vertical-align: middle;
+}
+
+.motivation-quote {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #ffe082;
+    margin-left: 2rem;
+    flex: 1;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: break-word;
+    max-width: 50vw;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+@media (max-width: 900px) {
+    .motivation-quote {
+        display: block;
+        margin: 0.5rem 0 0 0;
+        max-width: 100%;
+        text-align: left;
+        white-space: normal;
+    }
+}
+
+.calendar-container {
+    margin-left: 1rem;
+    min-width: 120px;
+    max-width: 140px;
+}
+.calendar-widget {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    min-width: 110px;
+    max-width: 140px;
+    min-height: 110px;
+    padding: 0.3rem 0.4rem 0.5rem 0.4rem;
+    font-size: 0.78rem;
+    display: inline-block;
+}
+.calendar-header {
+    margin-bottom: 0.1rem;
+}
+.calendar-title {
+    font-size: 0.92rem;
+    color: #004080;
+    font-weight: bold;
+}
+.calendar-days-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.1rem;
+}
+.calendar-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.05em;
+    width: 100%;
+}
+.calendar-day-label, .calendar-date {
+    width: 1.2em;
+    height: 1.2em;
+    line-height: 1.2em;
+    font-size: 0.85em;
+    text-align: center;
+    display: inline-block;
+}
+.calendar-date {
+    border-radius: 4px;
+    margin: 0.05em;
+    color: #222;
+    background: none;
+    transition: background 0.2s, color 0.2s;
+}
+.calendar-date.today {
+    background: #ffe082;
+    color: #004080;
+    font-weight: bold;
+    box-shadow: 0 1px 4px #ffe08255;
+}
+.calendar-date.empty {
+    background: none;
+    color: transparent;
+    pointer-events: none;
+}
+.calendar-nav {
+    background: none;
+    border: none;
+    color: #0073e6;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0 0.3rem;
+    border-radius: 3px;
+    transition: background 0.2s;
+}
+.calendar-nav:hover {
+    background: #e3f0ff;
+}
+@media (max-width: 900px) {
+    .calendar-container {
+        min-width: 80px;
+        max-width: 100px;
+    }
+    .calendar-widget {
+        min-width: 70px;
+        max-width: 100px;
+        font-size: 0.65rem;
+        min-height: 70px;
+    }
+    .calendar-title {
+        font-size: 0.7rem;
+    }
+    .calendar-day-label, .calendar-date {
+        width: 0.9em;
+        height: 0.9em;
+        line-height: 0.9em;
+        font-size: 0.7em;
+    }
+}
+body.dark-mode .calendar-widget {
+    background: #181e24;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+body.dark-mode .calendar-title {
+    color: #ffe082;
+}
+body.dark-mode .calendar-day-label {
+    color: #90caf9;
+}
+body.dark-mode .calendar-date {
+    color: #fff;
+}
+body.dark-mode .calendar-date.today {
+    background: #ffe082;
+    color: #181e24;
+}
+
+/* Modal Styles */
+.modal {
+    display: flex;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.3);
+    align-items: center;
+    justify-content: center;
+}
+.modal-content {
+    background: #fff;
+    padding: 2rem 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    min-width: 300px;
+    position: relative;
+}
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    font-size: 1.5rem;
+    color: #888;
+    cursor: pointer;
+}
+body.dark-mode .modal-content {
+    background: #181e24;
+    color: #fff;
+}
+/* Deadline in calendar */
+.calendar-date.deadline {
+    border: 2px solid #e53935;
+    background: #fff0f0;
+    color: #e53935;
+    font-weight: bold;
+    position: relative;
+}
+.calendar-date.deadline.today {
+    box-shadow: 0 0 0 2px #e53935, 0 1px 4px #ffe08255;
+}
+body.dark-mode .calendar-date.deadline {
+    background: #2c1a1a;
+    color: #ff8a80;
+    border-color: #ff5252;
+}

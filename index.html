@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject Progress Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <img src="nit-delhi-logo.png" alt="Logo" class="logo">
+        <h1><span class="tracker-icon">🎓</span> Subject Progress Tracker</h1>
+        <span id="motivationQuote" class="motivation-quote"></span>
+        <div id="calendarContainer" class="calendar-container"></div>
+        <button id="darkModeToggle">🌙 Dark Mode</button>
+    </header>
+
+    
+    <main>
+        <div class="controls-container">
+            <div class="controls">
+                <label for="semesterSelect">Select Semester:</label>
+                <select id="semesterSelect">
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                </select>
+                <button id="loadSubjectsBtn">Load Subjects</button>
+                <button id="resetProgressBtn">Reset Progress</button>
+                <button id="setDeadlineBtn">Set Deadline</button>
+            </div>
+        </div>
+        <div id="totalProgressContainer">
+            <span>Total Semester Progress</span>
+            <div class="progress-bar" id="totalProgressBar">
+                <div id="totalProgressFill"></div>
+            </div>
+            <span id="totalProgressText" style="margin-left: 1rem; font-weight: bold;"></span>
+        </div>
+        <div id="subjectsContainer"></div>
+    </main>
+
+    <footer id="siteFooter">
+        <div class="footer-heading">🙋‍♀️ Made With Love @ NIT Delhi</div>
+        <hr>
+        <div class="footer-box">
+            <span id="footerText">Built by students, for students ❤️</span>
+            <button id="copyFooterText" title="Copy" class="copy-btn" style="background: none; border: none; cursor: pointer; margin-left: 10px;">
+                <svg height="20" width="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+        </div>
+    </footer>
+    <script>
+    document.getElementById('copyFooterText').onclick = function() {
+        const text = document.getElementById('footerText').textContent;
+        navigator.clipboard.writeText(text);
+    };
+    </script>
+    <script src="script.js"></script>
+
+    <!-- Deadline Modal -->
+    <div id="deadlineModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-modal" id="closeDeadlineModal">&times;</span>
+            <h3>Set a Deadline</h3>
+            <form id="deadlineForm">
+                <label for="deadlineDate">Date:</label>
+                <input type="date" id="deadlineDate" required><br><br>
+                <label for="deadlineTitle">Title:</label>
+                <input type="text" id="deadlineTitle" placeholder="Why this deadline?" required><br><br>
+                <button type="submit">Save Deadline</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
